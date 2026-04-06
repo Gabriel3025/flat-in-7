@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flat in 7 — Your Reset Bundle</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F5EFE6; --gold: #C8A882; --dark: #4A3728;
+    --white: #FFFFFF; --light: #FAF6F1; --text: #3A2E25; --muted: #8A7060;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .hero {
+    background: var(--dark);
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+  .hero-tag {
+    font-size: 8pt; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 16px;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 36pt; color: var(--white); line-height: 1.15;
+    margin-bottom: 10px;
+  }
+  .hero-title span { color: var(--gold); }
+  .hero-sub {
+    font-size: 11pt; font-weight: 300; color: #C8B8A4;
+    max-width: 480px; margin: 0 auto 24px; line-height: 1.6;
+  }
+  .hero-divider {
+    width: 40px; height: 2px; background: var(--gold);
+    margin: 0 auto 24px;
+  }
+  .hero-note {
+    font-size: 8.5pt; color: #8A7A6A; letter-spacing: 1px;
+  }
+
+  /* GRID */
+  .section {
+    max-width: 760px; margin: 0 auto;
+    padding: 40px 24px 60px;
+  }
+  .section-label {
+    font-size: 7.5pt; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 3px; color: var(--gold); margin-bottom: 20px;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .card {
+    background: var(--white);
+    border-radius: 8px;
+    padding: 24px 22px 20px;
+    text-decoration: none;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border: 1px solid #E8DACE;
+    transition: box-shadow 0.2s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .card:hover {
+    box-shadow: 0 6px 24px rgba(74,55,40,0.12);
+    transform: translateY(-2px);
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--gold);
+  }
+  .card.bonus::before { background: #8A7060; }
+
+  .card-num {
+    font-size: 7pt; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--gold);
+  }
+  .card.bonus .card-num { color: var(--muted); }
+  .card-icon { font-size: 22pt; line-height: 1; }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 13pt; color: var(--dark);
+    line-height: 1.25;
+  }
+  .card-desc {
+    font-size: 8.5pt; color: var(--muted);
+    line-height: 1.55; flex: 1;
+  }
+  .card-tag {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 7.5pt; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 1.5px; color: var(--gold); margin-top: 4px;
+  }
+  .card-tag::after { content: '→'; }
+  .card.bonus .card-tag { color: var(--muted); }
+
+  /* BONUS card spans full width */
+  .card.bonus {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+  }
+  .card.bonus .card-body { flex: 1; }
+
+  /* HOW IT WORKS */
+  .steps-section {
+    background: var(--dark);
+    padding: 48px 24px;
+  }
+  .steps-inner {
+    max-width: 760px; margin: 0 auto;
+  }
+  .steps-header {
+    text-align: center; margin-bottom: 36px;
+  }
+  .steps-header .section-label { color: var(--gold); }
+  .steps-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22pt; color: var(--white); margin-top: 8px;
+  }
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    counter-reset: step;
+  }
+  .step {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(200,168,130,0.2);
+    border-radius: 8px;
+    padding: 22px 18px 20px;
+    position: relative;
+  }
+  .step-num {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--gold); color: var(--dark);
+    font-weight: 900; font-size: 11pt;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 12px;
+  }
+  .step-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 11pt; color: var(--white);
+    margin-bottom: 8px; line-height: 1.3;
+  }
+  .step-desc {
+    font-size: 8.5pt; color: #A89880; line-height: 1.6;
+  }
+  .step-connector {
+    display: none; /* shown on desktop via grid gap */
+  }
+
+  /* DAILY ROUTINE */
+  .routine-section {
+    background: var(--light);
+    border-top: 1px solid #E0D4C4;
+    padding: 48px 24px;
+  }
+  .routine-inner {
+    max-width: 760px; margin: 0 auto;
+  }
+  .routine-header {
+    text-align: center; margin-bottom: 32px;
+  }
+  .routine-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20pt; color: var(--dark); margin-top: 8px;
+  }
+  .routine-list {
+    display: flex; flex-direction: column; gap: 0;
+    border: 1px solid #E0D4C4; border-radius: 8px; overflow: hidden;
+  }
+  .routine-item {
+    display: flex; align-items: flex-start; gap: 16px;
+    padding: 16px 20px;
+    background: var(--white);
+    border-bottom: 1px solid #EDE5DB;
+  }
+  .routine-item:last-child { border-bottom: none; }
+  .routine-item:nth-child(even) { background: var(--light); }
+  .routine-bullet {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--bg); border: 1.5px solid var(--gold);
+    color: var(--gold); font-weight: 900; font-size: 9pt;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 1px;
+  }
+  .routine-content { flex: 1; }
+  .routine-time {
+    font-size: 7pt; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 3px;
+  }
+  .routine-action {
+    font-size: 9.5pt; font-weight: 700; color: var(--dark); margin-bottom: 3px;
+  }
+  .routine-hint {
+    font-size: 8pt; color: var(--muted); line-height: 1.5;
+  }
+
+  /* TIP BOX */
+  .tip-box {
+    background: var(--dark); border-radius: 8px;
+    padding: 20px 22px; margin-top: 24px;
+    display: flex; gap: 14px; align-items: flex-start;
+  }
+  .tip-icon { font-size: 18pt; flex-shrink: 0; line-height: 1.2; }
+  .tip-text { font-size: 9pt; color: #C8B8A4; line-height: 1.6; }
+  .tip-text strong { color: var(--gold); }
+
+  /* FOOTER */
+  .footer {
+    background: var(--dark);
+    padding: 20px 24px;
+    text-align: center;
+    font-size: 7.5pt; letter-spacing: 2px; text-transform: uppercase;
+    color: #6A5A4A;
+  }
+  .footer span { color: var(--gold); }
+
+  @media (max-width: 620px) {
+    .cards { grid-template-columns: 1fr; }
+    .card.bonus { flex-direction: column; }
+    .hero-title { font-size: 26pt; }
+    .steps-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 400px) {
+    .steps-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-tag">7-Day Body Reset · Your Complete Bundle</div>
+  <div class="hero-title">Welcome to <span>Flat in 7</span></div>
+  <div class="hero-divider"></div>
+  <div class="hero-sub">Everything you need for the next 7 days is right here. Open each item below, follow the steps, and feel the difference.</div>
+  <div class="hero-note">Bookmark this page — your progress is saved automatically in this browser.</div>
+</div>
+
+<div class="section">
+  <div class="section-label">Your Materials</div>
+
+  <div class="cards">
+
+    <!-- 1 — Reset Guide -->
+    <a class="card" href="01-reset-guide.html">
+      <div class="card-num">01 · Start here</div>
+      <div class="card-icon">📖</div>
+      <div class="card-title">7-Day Reset Guide</div>
+      <div class="card-desc">The complete method. Why diets fail, the 3 reset principles, and exactly what to do on each of the 7 days.</div>
+      <div class="card-tag">Read the guide</div>
+    </a>
+
+    <!-- 2 — Meal Plan -->
+    <a class="card" href="02-meal-plan.html">
+      <div class="card-num">02 · Daily eating</div>
+      <div class="card-icon">🍽️</div>
+      <div class="card-title">7-Day Meal Plan</div>
+      <div class="card-desc">Breakfast, lunch, dinner and snack for every day. All local ingredients — rice included.</div>
+      <div class="card-tag">Open meal plan</div>
+    </a>
+
+    <!-- 3 — Shopping List -->
+    <a class="card" href="03-shopping-list.html">
+      <div class="card-num">03 · Shop once</div>
+      <div class="card-icon">🛒</div>
+      <div class="card-title">Weekly Shopping List</div>
+      <div class="card-desc">Everything you need for all 7 days, organised by category with MYR prices. Tick items off as you shop — your checks are saved.</div>
+      <div class="card-tag">Open list</div>
+    </a>
+
+    <!-- 4 — Habit Tracker -->
+    <a class="card" href="04-habit-tracker.html">
+      <div class="card-num">04 · Daily tracking</div>
+      <div class="card-icon">✅</div>
+      <div class="card-title">Daily Habit Tracker</div>
+      <div class="card-desc">Check off your 5 daily habits, track water intake, log your mood and write notes. All saved automatically.</div>
+      <div class="card-tag">Open tracker</div>
+    </a>
+
+    <!-- 5 — Bonus -->
+    <a class="card bonus" href="05-bonus-foods.html">
+      <div class="card-icon">🎁</div>
+      <div class="card-body">
+        <div class="card-num">Bonus · Free gift</div>
+        <div class="card-title">5 Flat Belly Foods in Every Asian Kitchen</div>
+        <div class="card-desc">Five ingredients already in your kitchen that actively reduce bloating — and how to use them every day.</div>
+        <div class="card-tag">Read the bonus</div>
+      </div>
+    </a>
+
+  </div>
+</div>
+
+<!-- HOW IT WORKS — 4 STEPS -->
+<div class="steps-section">
+  <div class="steps-inner">
+    <div class="steps-header">
+      <div class="section-label">How It Works</div>
+      <h2>4 steps. 7 days. That's it.</h2>
+    </div>
+    <div class="steps-grid">
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-title">Read the Guide first</div>
+        <div class="step-desc">Open the <strong style="color:#C8A882;">7-Day Reset Guide</strong> and read it fully before Day 1. It explains the 3 principles behind everything you'll do this week — takes about 20 minutes.</div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-title">Shop before Day 1</div>
+        <div class="step-desc">Use the <strong style="color:#C8A882;">Shopping List</strong> to buy everything you need in one trip. Tick items off as you go. Your checkmarks are saved — you can reopen the list at the market.</div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-title">Eat from the Meal Plan daily</div>
+        <div class="step-desc">Each morning, check the <strong style="color:#C8A882;">Meal Plan</strong> for that day's meals. You don't need to count calories or weigh food — just follow the meals as written.</div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-title">Track your habits every evening</div>
+        <div class="step-desc">Before bed, open the <strong style="color:#C8A882;">Habit Tracker</strong> and tick what you completed. Log your water, mood and any notes. It takes 2 minutes — and it's what makes the difference.</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- DAILY ROUTINE -->
+<div class="routine-section">
+  <div class="routine-inner">
+    <div class="routine-header">
+      <div class="section-label">Your Daily Routine</div>
+      <h2>What a typical reset day looks like</h2>
+    </div>
+
+    <div class="routine-list">
+
+      <div class="routine-item">
+        <div class="routine-bullet">1</div>
+        <div class="routine-content">
+          <div class="routine-time">Morning · On waking</div>
+          <div class="routine-action">Drink warm lemon water (500 ml)</div>
+          <div class="routine-hint">Before coffee, before your phone. This is the first habit — do it even if you forget everything else.</div>
+        </div>
+      </div>
+
+      <div class="routine-item">
+        <div class="routine-bullet">2</div>
+        <div class="routine-content">
+          <div class="routine-time">Morning · Breakfast</div>
+          <div class="routine-action">Follow today's breakfast in the Meal Plan</div>
+          <div class="routine-hint">Open the Meal Plan, find today's day, and eat what's listed. No substitutions needed — all ingredients are already in your kitchen from the shopping trip.</div>
+        </div>
+      </div>
+
+      <div class="routine-item">
+        <div class="routine-bullet">3</div>
+        <div class="routine-content">
+          <div class="routine-time">Lunch &amp; Dinner</div>
+          <div class="routine-action">Eat in this order: vegetables → protein → rice / carbs</div>
+          <div class="routine-hint">This is the single most important habit in the whole programme. Eating vegetables first slows glucose absorption and reduces bloating after every meal.</div>
+        </div>
+      </div>
+
+      <div class="routine-item">
+        <div class="routine-bullet">4</div>
+        <div class="routine-content">
+          <div class="routine-time">After any meal</div>
+          <div class="routine-action">10-minute gentle walk (from Day 3 onwards)</div>
+          <div class="routine-hint">Does not need to be exercise. A slow walk around your neighbourhood or the office counts. It activates digestion and reduces post-meal bloat.</div>
+        </div>
+      </div>
+
+      <div class="routine-item">
+        <div class="routine-bullet">5</div>
+        <div class="routine-content">
+          <div class="routine-time">Throughout the day</div>
+          <div class="routine-action">Drink 8 glasses of water — track each one</div>
+          <div class="routine-hint">Use the water cups in the Habit Tracker. Fill one in every time you finish a glass. You'll be surprised how visual tracking changes your intake.</div>
+        </div>
+      </div>
+
+      <div class="routine-item">
+        <div class="routine-bullet">6</div>
+        <div class="routine-content">
+          <div class="routine-time">Evening · Before bed</div>
+          <div class="routine-action">Open the Habit Tracker and check off your day</div>
+          <div class="routine-hint">Tick each habit you completed, fill in your water cups, circle your mood. If you missed something, just note it — no guilt, no restart. Progress over perfection.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="tip-box">
+      <div class="tip-icon">💡</div>
+      <div class="tip-text">
+        <strong>Important:</strong> You do not need to be perfect to get results. Research shows that following a protocol 80% consistently produces nearly the same outcome as 100% — with far less stress. Miss a habit? Just pick up on the next one. The reset still works.
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="footer">
+  <span>Flat in 7</span> · 7-Day Body Reset · Feel lighter. No diet required.
+</div>
+
+</body>
+</html>

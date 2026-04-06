@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>7-Day Meal Plan — Body Reset</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F5EFE6; --gold: #C8A882; --dark: #4A3728;
+    --white: #FFFFFF; --light: #FAF6F1; --text: #3A2E25; --muted: #8A7060;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Lato', sans-serif; background: var(--bg); color: var(--text); font-size: 10pt; line-height: 1.6; }
+
+  .page {
+    width: 210mm; min-height: 297mm; margin: 0 auto 20px;
+    background: var(--white); padding: 14mm 14mm 18mm; position: relative;
+  }
+  @media print {
+    body { background: white; }
+    .page { margin: 0; page-break-after: always; box-shadow: none; }
+  }
+
+  /* COVER */
+  .cover { background: var(--dark); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .cover-tag { font-size: 8pt; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; }
+  .cover-title { font-family: 'Playfair Display', serif; font-size: 30pt; color: var(--white); line-height: 1.2; margin-bottom: 10px; }
+  .cover-title span { color: var(--gold); }
+  .cover-sub { font-size: 10pt; font-weight: 300; color: #D4C4B0; letter-spacing: 1px; margin-bottom: 32px; }
+  .cover-divider { width: 50px; height: 2px; background: var(--gold); margin: 0 auto 28px; }
+  .cover-note { font-family: 'Playfair Display', serif; font-style: italic; font-size: 11pt; color: var(--gold); max-width: 300px; }
+
+  /* HEADINGS */
+  h1 { font-family: 'Playfair Display', serif; font-size: 18pt; color: var(--dark); margin-bottom: 8px; }
+  .label { font-size: 7.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 3px; color: var(--gold); display: block; margin-bottom: 6px; }
+  .gold-line { width: 40px; height: 2px; background: var(--gold); margin-bottom: 16px; }
+
+  /* DAY TABLE */
+  .day-block { margin-bottom: 18px; }
+  .day-title {
+    background: var(--dark); color: var(--white); padding: 8px 14px;
+    display: flex; align-items: center; gap: 10px; border-radius: 4px 4px 0 0;
+  }
+  .day-num { font-family: 'Playfair Display', serif; font-size: 18pt; color: var(--gold); line-height: 1; }
+  .day-label { font-size: 10pt; font-weight: 700; letter-spacing: 1px; }
+  .day-theme { font-size: 8pt; font-weight: 300; color: #AAA; margin-left: auto; font-style: italic; }
+
+  .meals-grid {
+    display: grid; grid-template-columns: 1fr 1fr 1fr 1fr;
+    border: 1px solid #E8DACE; border-top: none; border-radius: 0 0 4px 4px;
+  }
+  .meal-col { padding: 10px 12px; border-right: 1px solid #E8DACE; }
+  .meal-col:last-child { border-right: none; }
+  .meal-type { font-size: 7pt; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--gold); margin-bottom: 5px; }
+  .meal-content { font-size: 9pt; color: var(--text); line-height: 1.5; }
+  .meal-content strong { color: var(--dark); display: block; margin-bottom: 2px; }
+
+  /* NOTE BOX */
+  .note-box { background: var(--bg); border-left: 3px solid var(--gold); padding: 10px 14px; margin: 14px 0; border-radius: 0 4px 4px 0; font-size: 9pt; }
+
+  /* PAGE META */
+  .page-brand { position: absolute; bottom: 8mm; left: 14mm; font-size: 7.5pt; color: var(--gold); letter-spacing: 2px; text-transform: uppercase; }
+  .page-num { position: absolute; bottom: 8mm; right: 14mm; font-size: 7.5pt; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="page cover">
+  <div class="cover-tag">Body Reset Method</div>
+  <div class="cover-title">7-Day<br><span>Meal Plan</span></div>
+  <div class="cover-sub">Simple. Local. Effective.</div>
+  <div class="cover-divider"></div>
+  <div class="cover-note">"Real food. Real results.<br>No starvation required."</div>
+</div>
+
+<!-- PAGE 2 — INTRO + DAYS 1-2 -->
+<div class="page">
+  <span class="label">How to use this plan</span>
+  <h1>Your 7-Day Meal Guide</h1>
+  <div class="gold-line"></div>
+
+  <div class="note-box">
+    <strong>Three simple rules:</strong><br>
+    1. Always eat vegetables first, then protein, then carbs. <br>
+    2. Never eat carbohydrates without adding a protein or fat. <br>
+    3. Drink 1 glass of water 15 minutes before each main meal.
+  </div>
+
+  <!-- DAY 1 -->
+  <div class="day-block">
+    <div class="day-title">
+      <div class="day-num">01</div>
+      <div class="day-label">Monday</div>
+      <div class="day-theme">Gentle Start — Remove the Triggers</div>
+    </div>
+    <div class="meals-grid">
+      <div class="meal-col">
+        <div class="meal-type">Breakfast</div>
+        <div class="meal-content"><strong>Warm Oat Bowl</strong>Rolled oats + sliced banana + 1 tsp honey + warm water or unsweetened oat milk</div>
+      </div>
+      <div class="meal-col">
+        <div class="meal-type">Lunch</div>
+        <div class="meal-content"><strong>Simple Nasi Putih Set</strong>Steamed rice + boiled kampung chicken + stir-fried kangkung + sliced cucumber</div>
+      </div>
+      <div class="meal-col">
+        <div class="meal-type">Dinner</div>
+        <div class="meal-content"><strong>Clear Vegetable Soup</strong>Carrot, pumpkin, tofu in clear broth + 1 small bowl of rice</div>
+      </div>
+      <div class="meal-col">
+        <div class="meal-type">Snack</div>
+        <div class="meal-content"><strong>Papaya Slices</strong>1 cup fresh papaya + warm ginger tea (no sugar)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 2 -->
+  <div class="day-block">
+    <div class="day-title">
+      <div class="day-num">02</div>
+      <div class="day-label">Tuesday</div>
+      <div class="day-theme">Feed the Good Bacteria</div>
+    </div>
+    <div class="meals-grid">
+      <div class="meal-col">
+        <div class="meal-type">Breakfast</div>
+        <div class="meal-content"><strong>Yogurt Parfait</strong>Plain yogurt (no sugar) + oats + 1 tsp honey + sliced banana</div>
+      </div>
+      <div class="meal-col">
+        <div class="meal-type">Lunch</div>
+        <div class="meal-content"><strong>Tempeh Rice Bowl</strong>Steamed rice + pan-fried tempeh + sayur campur + sambal belacan (small)</div>
+      </div>
+      <div class="meal-col">
+        <div class="meal-type">Dinner</div>
+        <div class="meal-content"><strong>Steamed Fish Set</strong>Steamed ikan siakap + stir-fried spinach with garlic + ½ cup rice</div>
+      </div>
+      <div class="meal-col">
+        <div class="meal-type">Snack</div>
+        <div class="meal-content"><strong>Fermented Snack</strong>Small bowl of acar or plain yogurt with cucumber slices</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 3 -->
+  <div class="day-block">
+    <div class="day-title">
+      <div class="day-num">03</div>
+      <div class="day-label">Wednesday</div>
+      <div class="day-theme">Stop the Spike</div>
+    </div>
+    <div class="meals-grid">
+      <div class="meal-col">
+        <div class="meal-type">Breakfast</div>
+        <div class="meal-content"><strong>Egg Toast</strong>2 boiled or scrambled eggs + 1 slice wholemeal bread + sliced tomato + black coffee or teh o kosong</div>
+      </div>
+      <div class="meal-col">
+        <div class="meal-type">Lunch</div>
+        <div class="meal-content"><strong>Chicken Soup Noodles</strong>Mee soup with kampung chicken + vegetables + 1 boiled egg (eat veggies first)</div>
+      </div>
+      <div class="meal-col">
+        <div class="meal-type">Dinner</div>
+        <div class="meal-content"><strong>Grilled Chicken Set</strong>Grilled ayam + blanched broccoli + ½ cup sweet potato</div>
+      </div>
+      <div class="meal-col">
+        <div class="meal-type">Snack</div>
+        <div class="meal-content"><strong>Protein Snack</strong>Small handful of almonds + 1 boiled egg</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-brand">7-Day Body Reset</div>
+  <div class="page-num">2</div>
+</div>
+
+<!-- PAGE 3 — DAYS 4-7 -->
+<div class="page">
+  <span class="label">Continued</span>
+  <h1>Days 4 – 7</h1>
+  <div class="gold-line"></div>
+
+  <!-- DAY 4 -->
+  <div class="day-block">
+    <div class="day-title">
+      <div class="day-num">04</div>
+      <div class="day-label">Thursday</div>
+      <div class="day-theme">Eat in the Right Order</div>
+    </div>
+    <div class="meals-grid">
+      <div class="meal-col">
+        <div class="meal-type">Breakfast</div>
+        <div class="meal-content"><strong>Peanut Butter Oats</strong>Oats + 1 tbsp peanut butter + banana slices + cinnamon + warm water</div>
+      </div>
+      <div class="meal-col">
+        <div class="meal-type">Lunch</div>
+        <div class="meal-content"><strong>Mixed Vegetable Rice</strong>Nasi campur: sayur tumis + daging/ayam + ulam + ½ cup rice (eat in order: ulam → protein → rice)</div>
+      </div>
+      <div class="meal-col">
+        <div class="meal-type">Dinner</div>
+        <div class="meal-content"><strong>Tofu Stir-fry</strong>Tofu + mixed vegetables stir-fried with garlic + light soy sauce + ½ cup rice</div>
+      </div>
+      <div class="meal-col">
+        <div class="meal-type">Snack</div>
+        <div class="meal-content"><strong>Sweet Potato</strong>1 small steamed sweet potato + plain yogurt dip</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 5 -->
+  <div class="day-block">
+    <div class="day-title">
+      <div class="day-num">05</div>
+      <div class="day-label">Friday</div>
+      <div class="day-theme">The Craving Reset</div>
+    </div>
+    <div class="meals-grid">
+      <div class="meal-col">
+        <div class="meal-type">Breakfast</div>
+        <div class="meal-content"><strong>Banana Smoothie Bowl</strong>Blended banana + yogurt + oats + pumpkin seeds on top</div>
+      </div>
+      <div class="meal-col">
+        <div class="meal-type">Lunch</div>
+        <div class="meal-content"><strong>Your Choice Day</strong>Choose any balanced meal — follow the order: vegetables → protein → carbs. Eat out if you like!</div>
+      </div>
+      <div class="meal-col">
+        <div class="meal-type">Dinner</div>
+        <div class="meal-content"><strong>Salmon or Tuna Set</strong>Baked/grilled fish + steamed bayam + ½ cup rice or sweet potato</div>
+      </div>
+      <div class="meal-col">
+        <div class="meal-type">Snack</div>
+        <div class="meal-content"><strong>Dark Chocolate Fix</strong>2 squares 70%+ dark chocolate + chamomile tea (satisfies cravings + magnesium)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 6 -->
+  <div class="day-block">
+    <div class="day-title">
+      <div class="day-num">06</div>
+      <div class="day-label">Saturday</div>
+      <div class="day-theme">Activate Natural Detox</div>
+    </div>
+    <div class="meals-grid">
+      <div class="meal-col">
+        <div class="meal-type">Breakfast</div>
+        <div class="meal-content"><strong>Detox Morning</strong>Warm lemon water + oats + banana + ginger tea</div>
+      </div>
+      <div class="meal-col">
+        <div class="meal-type">Lunch</div>
+        <div class="meal-content"><strong>Cooling Salad Rice</strong>Rice + ulam raja + poached chicken + cucumber + lime dressing</div>
+      </div>
+      <div class="meal-col">
+        <div class="meal-type">Dinner</div>
+        <div class="meal-content"><strong>Light Soup</strong>Clear chicken or vegetable soup + tofu + bayam + small portion of rice</div>
+      </div>
+      <div class="meal-col">
+        <div class="meal-type">Snack</div>
+        <div class="meal-content"><strong>Hydration Snack</strong>Cucumber + mint + coconut water or infused water</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 7 -->
+  <div class="day-block">
+    <div class="day-title">
+      <div class="day-num">07</div>
+      <div class="day-label">Sunday</div>
+      <div class="day-theme">Rest, Reset & Celebrate</div>
+    </div>
+    <div class="meals-grid">
+      <div class="meal-col">
+        <div class="meal-type">Breakfast</div>
+        <div class="meal-content"><strong>Celebration Oat Bowl</strong>Oats + banana + peanut butter + honey + a sprinkle of cinnamon</div>
+      </div>
+      <div class="meal-col">
+        <div class="meal-type">Lunch</div>
+        <div class="meal-content"><strong>Your Favourite Meal</strong>Enjoy a meal you love — apply the eating order and pair carbs with protein. You've earned it.</div>
+      </div>
+      <div class="meal-col">
+        <div class="meal-type">Dinner</div>
+        <div class="meal-content"><strong>Light Reset Dinner</strong>Steamed fish or grilled chicken + stir-fried vegetables + ½ cup rice. Eat 3h before bed.</div>
+      </div>
+      <div class="meal-col">
+        <div class="meal-type">Evening</div>
+        <div class="meal-content"><strong>Wind Down</strong>Chamomile tea + 2 squares dark chocolate. No screens 1 hour before bed.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note-box">
+    <strong>Remember:</strong> This plan is a guide, not a prison. If you can't find an ingredient, swap it for something similar. The principles matter more than the exact foods.
+  </div>
+
+  <div class="page-brand">7-Day Body Reset</div>
+  <div class="page-num">3</div>
+</div>
+
+</body>
+</html>

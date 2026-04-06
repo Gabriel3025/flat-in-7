@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Shopping List — Body Reset</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F5EFE6; --gold: #C8A882; --dark: #4A3728;
+    --white: #FFFFFF; --light: #FAF6F1; --text: #3A2E25; --muted: #8A7060;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Lato', sans-serif; background: var(--bg); color: var(--text); font-size: 10pt; line-height: 1.6; }
+
+  .page {
+    width: 210mm; min-height: 297mm; margin: 0 auto 20px;
+    background: var(--white); padding: 14mm 14mm 18mm; position: relative;
+  }
+  @media print {
+    body { background: white; }
+    .page { margin: 0; page-break-after: always; box-shadow: none; }
+  }
+
+  /* HEADER */
+  .page-header {
+    background: var(--dark); margin: -14mm -14mm 20px; padding: 16px 20px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .header-title { font-family: 'Playfair Display', serif; font-size: 20pt; color: var(--white); }
+  .header-title span { color: var(--gold); }
+  .header-sub { font-size: 8pt; letter-spacing: 3px; text-transform: uppercase; color: #AAA; margin-top: 4px; }
+  .header-badge {
+    background: var(--gold); color: var(--dark); padding: 8px 16px;
+    border-radius: 4px; font-size: 8pt; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 2px; text-align: center;
+  }
+
+  h2 { font-family: 'Playfair Display', serif; font-size: 13pt; color: var(--dark); margin-bottom: 10px; margin-top: 24px; }
+  .label { font-size: 7.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 3px; color: var(--gold); display: block; margin-bottom: 8px; }
+
+  /* COLUMNS */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+
+  /* CATEGORY BLOCK */
+  .cat-block { margin-bottom: 6px; }
+  .cat-title {
+    font-size: 8pt; font-weight: 700; text-transform: uppercase; letter-spacing: 2px;
+    color: var(--white); background: var(--gold); padding: 5px 10px;
+    border-radius: 3px; margin-bottom: 0;
+  }
+  .cat-items { border: 1px solid #E8DACE; border-top: none; border-radius: 0 0 3px 3px; }
+  .item-row {
+    display: flex; align-items: center; padding: 6px 10px;
+    border-bottom: 1px solid #F0E8DD; gap: 10px;
+  }
+  .item-row:last-child { border-bottom: none; }
+  .checkbox {
+    width: 14px; height: 14px; border: 1.5px solid var(--gold);
+    border-radius: 2px; flex-shrink: 0;
+  }
+  .item-name { font-size: 9.5pt; color: var(--text); flex: 1; }
+  .item-qty { font-size: 8.5pt; color: var(--muted); white-space: nowrap; }
+  .item-price { font-size: 8.5pt; color: var(--gold); font-weight: 700; white-space: nowrap; min-width: 50px; text-align: right; }
+
+  /* INTERACTIVE CHECKBOXES */
+  .checkbox { cursor: pointer; transition: background 0.15s, border-color 0.15s; }
+  .checkbox.checked { background: var(--gold); border-color: var(--gold); position: relative; }
+  .checkbox.checked::after { content: '✓'; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); color: var(--dark); font-size: 10px; font-weight: 900; line-height: 1; }
+
+  /* NOTE */
+  .note-box { background: var(--bg); border-left: 3px solid var(--gold); padding: 10px 14px; margin: 16px 0; border-radius: 0 4px 4px 0; font-size: 9pt; }
+
+  /* TOTAL */
+  .total-row {
+    background: var(--dark); color: var(--white); padding: 12px 16px;
+    border-radius: 4px; display: flex; justify-content: space-between; align-items: center;
+    margin-top: 16px;
+  }
+  .total-label { font-size: 9pt; letter-spacing: 2px; text-transform: uppercase; }
+  .total-amount { font-family: 'Playfair Display', serif; font-size: 16pt; color: var(--gold); }
+
+  /* PAGE META */
+  .page-brand { position: absolute; bottom: 8mm; left: 14mm; font-size: 7.5pt; color: var(--gold); letter-spacing: 2px; text-transform: uppercase; }
+  .page-num { position: absolute; bottom: 8mm; right: 14mm; font-size: 7.5pt; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <div class="page-header">
+    <div>
+      <div class="header-title">Weekly <span>Shopping List</span></div>
+      <div class="header-sub">7-Day Body Reset · Complete Grocery Guide</div>
+    </div>
+    <div class="header-badge">Week 1<br>All 7 Days</div>
+  </div>
+
+  <div class="note-box">
+    This list covers all meals and snacks for the full 7 days. Prices are estimated in Malaysian Ringgit (MYR) based on average wet market and supermarket prices. Shop once at the start of the week — most items will last the full 7 days.
+  </div>
+
+  <div class="two-col">
+
+    <!-- LEFT COLUMN -->
+    <div>
+      <div class="cat-block">
+        <div class="cat-title">🥩 Proteins</div>
+        <div class="cat-items">
+          <div class="item-row"><div class="checkbox"></div><div class="item-name">Kampung chicken (whole or pieces)</div><div class="item-qty">1 kg</div><div class="item-price">~RM 14</div></div>
+          <div class="item-row"><div class="checkbox"></div><div class="item-name">Eggs (large)</div><div class="item-qty">1 tray (30)</div><div class="item-price">~RM 14</div></div>
+          <div class="item-row"><div class="checkbox"></div><div class="item-name">Firm tofu (tauhu)</div><div class="item-qty">3 blocks</div><div class="item-price">~RM 5</div></div>
+          <div class="item-row"><div class="checkbox"></div><div class="item-name">Tempeh</div><div class="item-qty">3 packets</div><div class="item-price">~RM 6</div></div>
+          <div class="item-row"><div class="checkbox"></div><div class="item-name">Fish (ikan siakap or tuna)</div><div class="item-qty">500g</div><div class="item-price">~RM 16</div></div>
+          <div class="item-row"><div class="checkbox"></div><div class="item-name">Plain yogurt (no sugar)</div><div class="item-qty">2 tubs (500g)</div><div class="item-price">~RM 14</div></div>
+        </div>
+      </div>
+
+      <div class="cat-block" style="margin-top:14px;">
+        <div class="cat-title">🌾 Carbs & Grains</div>
+        <div class="cat-items">
+          <div class="item-row"><div class="checkbox"></div><div class="item-name">White rice</div><div class="item-qty">1 kg</div><div class="item-price">~RM 4</div></div>
+          <div class="item-row"><div class="checkbox"></div><div class="item-name">Rolled oats</div><div class="item-qty">500g</div><div class="item-price">~RM 8</div></div>
+          <div class="item-row"><div class="checkbox"></div><div class="item-name">Wholemeal bread</div><div class="item-qty">1 loaf</div><div class="item-price">~RM 5</div></div>
+          <div class="item-row"><div class="checkbox"></div><div class="item-name">Sweet potato (ubi keledek)</div><div class="item-qty">500g</div><div class="item-price">~RM 4</div></div>
+          <div class="item-row"><div class="checkbox"></div><div class="item-name">Egg noodles or mee soup</div><div class="item-qty">1 packet</div><div class="item-price">~RM 3</div></div>
+        </div>
+      </div>
+
+      <div class="cat-block" style="margin-top:14px;">
+        <div class="cat-title">🥜 Fats & Extras</div>
+        <div class="cat-items">
+          <div class="item-row"><div class="checkbox"></div><div class="item-name">Peanut butter (no added sugar)</div><div class="item-qty">1 jar</div><div class="item-price">~RM 9</div></div>
+          <div class="item-row"><div class="checkbox"></div><div class="item-name">Almonds (raw, unsalted)</div><div class="item-qty">150g</div><div class="item-price">~RM 8</div></div>
+          <div class="item-row"><div class="checkbox"></div><div class="item-name">Pumpkin seeds</div><div class="item-qty">100g</div><div class="item-price">~RM 5</div></div>
+          <div class="item-row"><div class="checkbox"></div><div class="item-name">Dark chocolate (70%+)</div><div class="item-qty">1 bar</div><div class="item-price">~RM 8</div></div>
+          <div class="item-row"><div class="checkbox"></div><div class="item-name">Honey (raw)</div><div class="item-qty">1 small jar</div><div class="item-price">~RM 10</div></div>
+          <div class="item-row"><div class="checkbox"></div><div class="item-name">Coconut water (no sugar added)</div><div class="item-qty">3 cartons</div><div class="item-price">~RM 9</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div>
+      <div class="cat-block">
+        <div class="cat-title">🥦 Vegetables</div>
+        <div class="cat-items">
+          <div class="item-row"><div class="checkbox"></div><div class="item-name">Kangkung (water spinach)</div><div class="item-qty">2 bunches</div><div class="item-price">~RM 3</div></div>
+          <div class="item-row"><div class="checkbox"></div><div class="item-name">Bayam (spinach)</div><div class="item-qty">2 bunches</div><div class="item-price">~RM 3</div></div>
+          <div class="item-row"><div class="checkbox"></div><div class="item-name">Broccoli</div><div class="item-qty">1 head</div><div class="item-price">~RM 5</div></div>
+          <div class="item-row"><div class="checkbox"></div><div class="item-name">Pumpkin (labu)</div><div class="item-qty">½ kg</div><div class="item-price">~RM 3</div></div>
+          <div class="item-row"><div class="checkbox"></div><div class="item-name">Carrot</div><div class="item-qty">4 pcs</div><div class="item-price">~RM 3</div></div>
+          <div class="item-row"><div class="checkbox"></div><div class="item-name">Cucumber</div><div class="item-qty">2 pcs</div><div class="item-price">~RM 2</div></div>
+          <div class="item-row"><div class="checkbox"></div><div class="item-name">Tomatoes</div><div class="item-qty">4 pcs</div><div class="item-price">~RM 3</div></div>
+          <div class="item-row"><div class="checkbox"></div><div class="item-name">Garlic</div><div class="item-qty">1 bulb</div><div class="item-price">~RM 2</div></div>
+          <div class="item-row"><div class="checkbox"></div><div class="item-name">Ginger (halia)</div><div class="item-qty">1 small piece</div><div class="item-price">~RM 2</div></div>
+        </div>
+      </div>
+
+      <div class="cat-block" style="margin-top:14px;">
+        <div class="cat-title">🍌 Fruits</div>
+        <div class="cat-items">
+          <div class="item-row"><div class="checkbox"></div><div class="item-name">Bananas (pisang)</div><div class="item-qty">1 bunch (~7)</div><div class="item-price">~RM 4</div></div>
+          <div class="item-row"><div class="checkbox"></div><div class="item-name">Papaya (betik)</div><div class="item-qty">½ medium</div><div class="item-price">~RM 4</div></div>
+          <div class="item-row"><div class="checkbox"></div><div class="item-name">Lemon</div><div class="item-qty">4–5 pcs</div><div class="item-price">~RM 4</div></div>
+        </div>
+      </div>
+
+      <div class="cat-block" style="margin-top:14px;">
+        <div class="cat-title">🍵 Drinks & Herbs</div>
+        <div class="cat-items">
+          <div class="item-row"><div class="checkbox"></div><div class="item-name">Chamomile tea bags</div><div class="item-qty">1 box</div><div class="item-price">~RM 8</div></div>
+          <div class="item-row"><div class="checkbox"></div><div class="item-name">Peppermint tea bags</div><div class="item-qty">1 box</div><div class="item-price">~RM 7</div></div>
+          <div class="item-row"><div class="checkbox"></div><div class="item-name">Fresh mint leaves</div><div class="item-qty">1 bunch</div><div class="item-price">~RM 2</div></div>
+          <div class="item-row"><div class="checkbox"></div><div class="item-name">Ground cinnamon</div><div class="item-qty">1 small bottle</div><div class="item-price">~RM 4</div></div>
+        </div>
+      </div>
+
+      <div class="total-row">
+        <div class="total-label">Estimated Total</div>
+        <div class="total-amount">~RM 190–220</div>
+      </div>
+
+      <div class="note-box" style="margin-top:12px;">
+        <strong>Tip:</strong> Shop at your local wet market (pasar) for vegetables and protein — it's fresher and significantly cheaper than supermarkets. Grab dry goods (oats, nuts, tea) from Mydin, Giant, or Lotus's.
+      </div>
+    </div>
+  </div>
+
+  <div class="page-brand">7-Day Body Reset</div>
+  <div class="page-num">1</div>
+</div>
+
+<script>
+(function(){
+  var KEY = 'flat7_shopping';
+  var state = JSON.parse(localStorage.getItem(KEY) || '{}');
+  var boxes = document.querySelectorAll('.checkbox');
+  boxes.forEach(function(box, i){
+    if(state[i]) box.classList.add('checked');
+    box.addEventListener('click', function(){
+      this.classList.toggle('checked');
+      state[i] = this.classList.contains('checked');
+      localStorage.setItem(KEY, JSON.stringify(state));
+    });
+  });
+})();
+</script>
+</body>
+</html>

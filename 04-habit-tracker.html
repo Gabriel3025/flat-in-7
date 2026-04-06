@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Daily Habit Tracker — Body Reset</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F5EFE6; --gold: #C8A882; --dark: #4A3728;
+    --white: #FFFFFF; --light: #FAF6F1; --text: #3A2E25; --muted: #8A7060;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Lato', sans-serif; background: var(--bg); color: var(--text); font-size: 10pt; }
+
+  .page {
+    width: 210mm; min-height: 297mm; margin: 0 auto 20px;
+    background: var(--white); padding: 12mm 12mm 16mm; position: relative;
+  }
+  @media print {
+    body { background: white; }
+    .page { margin: 0; page-break-after: always; box-shadow: none; }
+  }
+
+  /* HEADER */
+  .tracker-header {
+    background: var(--dark); margin: -12mm -12mm 16px;
+    padding: 14px 18px; display: flex; align-items: center; justify-content: space-between;
+  }
+  .tracker-title { font-family: 'Playfair Display', serif; font-size: 18pt; color: var(--white); }
+  .tracker-title span { color: var(--gold); }
+  .tracker-sub { font-size: 7.5pt; letter-spacing: 3px; text-transform: uppercase; color: #AAA; margin-top: 3px; }
+  .tracker-days { display: flex; gap: 6px; }
+  .day-badge {
+    width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 8pt; font-weight: 700; color: var(--gold);
+  }
+
+  /* HABIT TABLE */
+  .habit-table { width: 100%; border-collapse: collapse; margin-bottom: 14px; }
+  .habit-table th {
+    background: var(--bg); padding: 7px 8px; text-align: center;
+    font-size: 7.5pt; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--dark); border: 1px solid #E0D4C4;
+  }
+  .habit-table th.habit-col { text-align: left; min-width: 130px; }
+  .habit-table td {
+    padding: 0; border: 1px solid #E8DACE; text-align: center; vertical-align: middle;
+  }
+  .habit-table td.habit-name {
+    padding: 8px 10px; text-align: left; background: var(--light);
+    font-size: 9pt; color: var(--dark);
+  }
+  .habit-table td.habit-name .habit-icon { color: var(--gold); margin-right: 6px; }
+  .check-cell {
+    width: 36px; height: 36px; position: relative;
+  }
+  .check-box {
+    width: 20px; height: 20px; border: 1.5px solid #D4C0A8;
+    border-radius: 3px; margin: auto;
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  }
+  .day-header-row th { background: var(--dark); color: var(--white); }
+  .day-header-row th.habit-col { background: var(--dark); color: var(--gold); }
+
+  /* SECTION LABELS */
+  .section-label {
+    font-size: 7.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 2px;
+    color: var(--gold); padding: 4px 10px; background: var(--bg);
+    border-left: 3px solid var(--gold); margin: 8px 0 2px;
+  }
+
+  /* WATER TRACKER */
+  .water-row { display: flex; align-items: center; gap: 6px; padding: 6px 10px; background: var(--light); border: 1px solid #E8DACE; border-top: none; margin-bottom: 8px; }
+  .water-cup { width: 22px; height: 22px; border: 1.5px solid #D4C0A8; border-radius: 3px; flex-shrink: 0; }
+  .water-label { font-size: 8.5pt; color: var(--muted); margin-left: 4px; }
+
+  /* MOOD ROW */
+  .mood-row { display: flex; align-items: center; gap: 8px; padding: 6px 10px; background: var(--light); border: 1px solid #E8DACE; border-top: none; margin-bottom: 8px; }
+  .mood-circle { width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid #D4C0A8; display: flex; align-items: center; justify-content: center; font-size: 11pt; flex-shrink: 0; }
+  .mood-label { font-size: 8.5pt; color: var(--muted); margin-left: 4px; }
+
+  /* QUOTE */
+  .day-quote { border-left: 2px solid var(--gold); padding: 6px 10px; margin: 4px 0; font-family: 'Playfair Display', serif; font-style: italic; font-size: 8pt; color: var(--muted); background: var(--bg); }
+
+  /* INTERACTIVE STATES */
+  .check-box { cursor: pointer; transition: background 0.15s, border-color 0.15s; }
+  .check-box.checked { background: var(--gold); border-color: var(--gold); }
+  .check-box.checked::after { content: '✓'; display: block; text-align: center; line-height: 20px; color: var(--dark); font-size: 11px; font-weight: 900; }
+  .water-cup { cursor: pointer; transition: background 0.15s, border-color 0.15s; }
+  .water-cup.filled { background: #5B9BD5; border-color: #4A8AC4; font-size: 0; }
+  .mood-circle { cursor: pointer; transition: all 0.15s; }
+  .mood-circle.selected { background: var(--gold); border-color: var(--gold); transform: scale(1.18); }
+  td.note-cell { padding: 4px 8px; font-size: 8pt; color: var(--text); min-height: 36px; vertical-align: middle; }
+  td.note-cell:focus { outline: 1px solid var(--gold); background: var(--light); }
+  td.note-cell:empty:before { content: '…'; color: #ccc; font-style: italic; }
+  .refl-line { border-bottom: 1px solid #6A5A4A; min-height: 22px; margin-bottom: 8px; padding: 2px 4px; font-size: 8.5pt; color: var(--white); }
+  .refl-line:focus { outline: none; border-bottom: 1px solid var(--gold); }
+  .refl-line:empty:before { content: attr(data-ph); color: #6A5A4A; font-style: italic; font-size: 7.5pt; }
+
+  /* PAGE META */
+  .page-brand { position: absolute; bottom: 8mm; left: 12mm; font-size: 7pt; color: var(--gold); letter-spacing: 2px; text-transform: uppercase; }
+  .page-num { position: absolute; bottom: 8mm; right: 12mm; font-size: 7pt; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 — DAYS 1-4 -->
+<div class="page">
+  <div class="tracker-header">
+    <div>
+      <div class="tracker-title">Daily <span>Habit Tracker</span></div>
+      <div class="tracker-sub">7-Day Body Reset · Track your daily wins</div>
+    </div>
+    <div class="tracker-days">
+      <div class="day-badge">1</div><div class="day-badge">2</div><div class="day-badge">3</div>
+      <div class="day-badge">4</div><div class="day-badge">5</div><div class="day-badge">6</div>
+      <div class="day-badge">7</div>
+    </div>
+  </div>
+
+  <!-- HOW TO USE -->
+  <div style="font-size:8.5pt; color:var(--muted); margin-bottom:14px; line-height:1.6; padding: 8px 12px; background:var(--bg); border-radius:4px;">
+    <strong style="color:var(--dark);">How to use:</strong> Each evening, check off every habit you completed that day.
+    Tick the boxes, circle your mood, and colour in your water cups. Small wins compound — celebrate every check mark.
+  </div>
+
+  <!-- DAY 1 -->
+  <div style="margin-bottom:16px;">
+    <div class="section-label">Day 1 · Monday · Gentle Start</div>
+
+    <table class="habit-table">
+      <thead>
+        <tr class="day-header-row">
+          <th class="habit-col">Habit</th>
+          <th>Done?</th>
+          <th>Notes (optional)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="habit-name"><span class="habit-icon">💧</span>Warm lemon water on waking</td><td><div class="check-cell"><div class="check-box"></div></div></td><td style="padding:0 8px; font-size:8pt; color:#ccc; min-width:120px;"></td></tr>
+        <tr><td class="habit-name"><span class="habit-icon">🥗</span>Ate vegetables first at a meal</td><td><div class="check-cell"><div class="check-box"></div></div></td><td></td></tr>
+        <tr><td class="habit-name"><span class="habit-icon">🍽️</span>Paired carbs with protein</td><td><div class="check-cell"><div class="check-box"></div></div></td><td></td></tr>
+        <tr><td class="habit-name"><span class="habit-icon">🚫</span>Avoided fried/oily snacks</td><td><div class="check-cell"><div class="check-box"></div></div></td><td></td></tr>
+        <tr><td class="habit-name"><span class="habit-icon">🌙</span>No sugary drinks today</td><td><div class="check-cell"><div class="check-box"></div></div></td><td></td></tr>
+      </tbody>
+    </table>
+
+    <!-- Water -->
+    <div style="font-size:7.5pt; font-weight:700; text-transform:uppercase; letter-spacing:2px; color:var(--muted); padding: 4px 10px; background:var(--bg); border:1px solid #E8DACE; border-bottom:none;">Water intake · Goal: 8 glasses</div>
+    <div class="water-row">
+      <div class="water-cup">💧</div><div class="water-cup"></div><div class="water-cup"></div><div class="water-cup"></div>
+      <div class="water-cup"></div><div class="water-cup"></div><div class="water-cup"></div><div class="water-cup"></div>
+      <div class="water-label">Fill in a cup for each glass of water you drink.</div>
+    </div>
+
+    <!-- Mood -->
+    <div style="font-size:7.5pt; font-weight:700; text-transform:uppercase; letter-spacing:2px; color:var(--muted); padding: 4px 10px; background:var(--bg); border:1px solid #E8DACE; border-bottom:none;">How did you feel today?</div>
+    <div class="mood-row">
+      <div class="mood-circle">😴</div><div class="mood-circle">😔</div>
+      <div class="mood-circle">😐</div><div class="mood-circle">😊</div>
+      <div class="mood-circle">✨</div>
+      <div class="mood-label">Circle your mood at the end of the day</div>
+    </div>
+    <div class="day-quote">"Every reset begins with a pause. Today you pause, tomorrow you accelerate."</div>
+  </div>
+
+  <!-- DAY 2 -->
+  <div style="margin-bottom:16px;">
+    <div class="section-label">Day 2 · Tuesday · Feed the Good Bacteria</div>
+    <table class="habit-table">
+      <thead><tr class="day-header-row"><th class="habit-col">Habit</th><th>Done?</th><th>Notes (optional)</th></tr></thead>
+      <tbody>
+        <tr><td class="habit-name"><span class="habit-icon">💧</span>Warm lemon water on waking</td><td><div class="check-cell"><div class="check-box"></div></div></td><td></td></tr>
+        <tr><td class="habit-name"><span class="habit-icon">🫙</span>Had yogurt or tempeh today</td><td><div class="check-cell"><div class="check-box"></div></div></td><td></td></tr>
+        <tr><td class="habit-name"><span class="habit-icon">🥗</span>Ate vegetables first at a meal</td><td><div class="check-cell"><div class="check-box"></div></div></td><td></td></tr>
+        <tr><td class="habit-name"><span class="habit-icon">🍽️</span>Paired carbs with protein</td><td><div class="check-cell"><div class="check-box"></div></div></td><td></td></tr>
+        <tr><td class="habit-name"><span class="habit-icon">🚫</span>Avoided excess sugar</td><td><div class="check-cell"><div class="check-box"></div></div></td><td></td></tr>
+      </tbody>
+    </table>
+    <div style="font-size:7.5pt; font-weight:700; text-transform:uppercase; letter-spacing:2px; color:var(--muted); padding: 4px 10px; background:var(--bg); border:1px solid #E8DACE; border-bottom:none;">Water intake · Goal: 8 glasses</div>
+    <div class="water-row">
+      <div class="water-cup"></div><div class="water-cup"></div><div class="water-cup"></div><div class="water-cup"></div>
+      <div class="water-cup"></div><div class="water-cup"></div><div class="water-cup"></div><div class="water-cup"></div>
+      <div class="water-label">Fill in a cup for each glass of water you drink.</div>
+    </div>
+    <div style="font-size:7.5pt; font-weight:700; text-transform:uppercase; letter-spacing:2px; color:var(--muted); padding: 4px 10px; background:var(--bg); border:1px solid #E8DACE; border-bottom:none;">How did you feel today?</div>
+    <div class="mood-row">
+      <div class="mood-circle">😴</div><div class="mood-circle">😔</div>
+      <div class="mood-circle">😐</div><div class="mood-circle">😊</div>
+      <div class="mood-circle">✨</div>
+      <div class="mood-label">Circle your mood at the end of the day</div>
+    </div>
+    <div class="day-quote">"A healthy gut is your body's first defence — and your greatest ally in feeling light."</div>
+  </div>
+
+  <div class="page-brand">7-Day Body Reset</div>
+  <div class="page-num">1</div>
+</div>
+
+<!-- PAGE 2 — DAYS 3-5 -->
+<div class="page">
+  <div class="tracker-header">
+    <div>
+      <div class="tracker-title">Daily <span>Habit Tracker</span></div>
+      <div class="tracker-sub">Days 3, 4 & 5 · Principle 2: Balance the Blood Sugar</div>
+    </div>
+    <div class="tracker-days">
+      <div class="day-badge" style="background:var(--gold);color:var(--dark);">3</div>
+      <div class="day-badge" style="background:var(--gold);color:var(--dark);">4</div>
+      <div class="day-badge" style="background:var(--gold);color:var(--dark);">5</div>
+    </div>
+  </div>
+
+  <!-- DAY 3 -->
+  <div style="margin-bottom:16px;">
+    <div class="section-label">Day 3 · Wednesday · Stop the Spike</div>
+    <table class="habit-table">
+      <thead><tr class="day-header-row"><th class="habit-col">Habit</th><th>Done?</th><th>Notes (optional)</th></tr></thead>
+      <tbody>
+        <tr><td class="habit-name"><span class="habit-icon">💧</span>Warm lemon water on waking</td><td><div class="check-cell"><div class="check-box"></div></div></td><td></td></tr>
+        <tr><td class="habit-name"><span class="habit-icon">🥗</span>Vegetables first at every meal</td><td><div class="check-cell"><div class="check-box"></div></div></td><td></td></tr>
+        <tr><td class="habit-name"><span class="habit-icon">🍽️</span>Never ate carbs alone (always + protein)</td><td><div class="check-cell"><div class="check-box"></div></div></td><td></td></tr>
+        <tr><td class="habit-name"><span class="habit-icon">🚶</span>10-min walk after a meal</td><td><div class="check-cell"><div class="check-box"></div></div></td><td></td></tr>
+        <tr><td class="habit-name"><span class="habit-icon">🚫</span>No plain white bread alone / fruit juice</td><td><div class="check-cell"><div class="check-box"></div></div></td><td></td></tr>
+      </tbody>
+    </table>
+    <div style="font-size:7.5pt; font-weight:700; text-transform:uppercase; letter-spacing:2px; color:var(--muted); padding: 4px 10px; background:var(--bg); border:1px solid #E8DACE; border-bottom:none;">Water intake · Goal: 8 glasses</div>
+    <div class="water-row">
+      <div class="water-cup"></div><div class="water-cup"></div><div class="water-cup"></div><div class="water-cup"></div>
+      <div class="water-cup"></div><div class="water-cup"></div><div class="water-cup"></div><div class="water-cup"></div>
+      <div class="water-label">Fill in a cup for each glass of water you drink.</div>
+    </div>
+    <div style="font-size:7.5pt; font-weight:700; text-transform:uppercase; letter-spacing:2px; color:var(--muted); padding: 4px 10px; background:var(--bg); border:1px solid #E8DACE; border-bottom:none;">How did you feel today?</div>
+    <div class="mood-row"><div class="mood-circle">😴</div><div class="mood-circle">😔</div><div class="mood-circle">😐</div><div class="mood-circle">😊</div><div class="mood-circle">✨</div><div class="mood-label">Circle your mood at the end of the day</div></div>
+    <div class="day-quote">"It's not about eating less. It's about eating smarter."</div>
+  </div>
+
+  <!-- DAY 4 -->
+  <div style="margin-bottom:16px;">
+    <div class="section-label">Day 4 · Thursday · Eat in the Right Order</div>
+    <table class="habit-table">
+      <thead><tr class="day-header-row"><th class="habit-col">Habit</th><th>Done?</th><th>Notes (optional)</th></tr></thead>
+      <tbody>
+        <tr><td class="habit-name"><span class="habit-icon">💧</span>Warm lemon water on waking</td><td><div class="check-cell"><div class="check-box"></div></div></td><td></td></tr>
+        <tr><td class="habit-name"><span class="habit-icon">1️⃣</span>Vegetables → Protein → Carbs (lunch)</td><td><div class="check-cell"><div class="check-box"></div></div></td><td></td></tr>
+        <tr><td class="habit-name"><span class="habit-icon">1️⃣</span>Vegetables → Protein → Carbs (dinner)</td><td><div class="check-cell"><div class="check-box"></div></div></td><td></td></tr>
+        <tr><td class="habit-name"><span class="habit-icon">🚶</span>10-min walk after a meal</td><td><div class="check-cell"><div class="check-box"></div></div></td><td></td></tr>
+        <tr><td class="habit-name"><span class="habit-icon">🍽️</span>Paired carbs with protein at every meal</td><td><div class="check-cell"><div class="check-box"></div></div></td><td></td></tr>
+      </tbody>
+    </table>
+    <div style="font-size:7.5pt; font-weight:700; text-transform:uppercase; letter-spacing:2px; color:var(--muted); padding: 4px 10px; background:var(--bg); border:1px solid #E8DACE; border-bottom:none;">Water intake · Goal: 8 glasses</div>
+    <div class="water-row"><div class="water-cup"></div><div class="water-cup"></div><div class="water-cup"></div><div class="water-cup"></div><div class="water-cup"></div><div class="water-cup"></div><div class="water-cup"></div><div class="water-cup"></div><div class="water-label">Fill in a cup for each glass of water you drink.</div></div>
+    <div style="font-size:7.5pt; font-weight:700; text-transform:uppercase; letter-spacing:2px; color:var(--muted); padding: 4px 10px; background:var(--bg); border:1px solid #E8DACE; border-bottom:none;">How did you feel today?</div>
+    <div class="mood-row"><div class="mood-circle">😴</div><div class="mood-circle">😔</div><div class="mood-circle">😐</div><div class="mood-circle">😊</div><div class="mood-circle">✨</div><div class="mood-label">Circle your mood at the end of the day</div></div>
+    <div class="day-quote">"Small shifts in how you eat create big changes in how you feel."</div>
+  </div>
+
+  <!-- DAY 5 -->
+  <div style="margin-bottom:16px;">
+    <div class="section-label">Day 5 · Friday · The Craving Reset</div>
+    <table class="habit-table">
+      <thead><tr class="day-header-row"><th class="habit-col">Habit</th><th>Done?</th><th>Notes (optional)</th></tr></thead>
+      <tbody>
+        <tr><td class="habit-name"><span class="habit-icon">💧</span>Warm lemon water on waking</td><td><div class="check-cell"><div class="check-box"></div></div></td><td></td></tr>
+        <tr><td class="habit-name"><span class="habit-icon">🧠</span>Paused 3 min before acting on a craving</td><td><div class="check-cell"><div class="check-box"></div></div></td><td></td></tr>
+        <tr><td class="habit-name"><span class="habit-icon">🌿</span>Had magnesium-rich food (nuts, seeds, greens)</td><td><div class="check-cell"><div class="check-box"></div></div></td><td></td></tr>
+        <tr><td class="habit-name"><span class="habit-icon">🥗</span>Vegetables first at meals</td><td><div class="check-cell"><div class="check-box"></div></div></td><td></td></tr>
+        <tr><td class="habit-name"><span class="habit-icon">🍽️</span>Paired carbs with protein</td><td><div class="check-cell"><div class="check-box"></div></div></td><td></td></tr>
+      </tbody>
+    </table>
+    <div style="font-size:7.5pt; font-weight:700; text-transform:uppercase; letter-spacing:2px; color:var(--muted); padding: 4px 10px; background:var(--bg); border:1px solid #E8DACE; border-bottom:none;">Water intake · Goal: 8 glasses</div>
+    <div class="water-row"><div class="water-cup"></div><div class="water-cup"></div><div class="water-cup"></div><div class="water-cup"></div><div class="water-cup"></div><div class="water-cup"></div><div class="water-cup"></div><div class="water-cup"></div><div class="water-label">Fill in a cup for each glass of water you drink.</div></div>
+    <div style="font-size:7.5pt; font-weight:700; text-transform:uppercase; letter-spacing:2px; color:var(--muted); padding: 4px 10px; background:var(--bg); border:1px solid #E8DACE; border-bottom:none;">How did you feel today?</div>
+    <div class="mood-row"><div class="mood-circle">😴</div><div class="mood-circle">😔</div><div class="mood-circle">😐</div><div class="mood-circle">😊</div><div class="mood-circle">✨</div><div class="mood-label">Circle your mood at the end of the day</div></div>
+    <div class="day-quote">"Your body is not your enemy. It's trying to communicate. Today you learn its language."</div>
+  </div>
+
+  <div class="page-brand">7-Day Body Reset</div>
+  <div class="page-num">2</div>
+</div>
+
+<!-- PAGE 3 — DAYS 6-7 + REFLECTION -->
+<div class="page">
+  <div class="tracker-header">
+    <div>
+      <div class="tracker-title">Daily <span>Habit Tracker</span></div>
+      <div class="tracker-sub">Days 6 & 7 · Principle 3: Activate Natural Detox</div>
+    </div>
+    <div class="tracker-days">
+      <div class="day-badge" style="background:var(--gold);color:var(--dark);">6</div>
+      <div class="day-badge" style="background:var(--gold);color:var(--dark);">7</div>
+    </div>
+  </div>
+
+  <!-- DAY 6 -->
+  <div style="margin-bottom:16px;">
+    <div class="section-label">Day 6 · Saturday · Water — Your Body's Greatest Ally</div>
+    <table class="habit-table">
+      <thead><tr class="day-header-row"><th class="habit-col">Habit</th><th>Done?</th><th>Notes (optional)</th></tr></thead>
+      <tbody>
+        <tr><td class="habit-name"><span class="habit-icon">💧</span>Warm lemon water on waking (500ml)</td><td><div class="check-cell"><div class="check-box"></div></div></td><td></td></tr>
+        <tr><td class="habit-name"><span class="habit-icon">🥗</span>Vegetables first at every meal</td><td><div class="check-cell"><div class="check-box"></div></div></td><td></td></tr>
+        <tr><td class="habit-name"><span class="habit-icon">🏃</span>20 minutes of gentle movement</td><td><div class="check-cell"><div class="check-box"></div></div></td><td></td></tr>
+        <tr><td class="habit-name"><span class="habit-icon">🍋</span>Had detox water (cucumber/ginger/coconut)</td><td><div class="check-cell"><div class="check-box"></div></div></td><td></td></tr>
+        <tr><td class="habit-name"><span class="habit-icon">💧</span>Reached 2.5–3L water goal</td><td><div class="check-cell"><div class="check-box"></div></div></td><td></td></tr>
+      </tbody>
+    </table>
+    <div style="font-size:7.5pt; font-weight:700; text-transform:uppercase; letter-spacing:2px; color:var(--muted); padding: 4px 10px; background:var(--bg); border:1px solid #E8DACE; border-bottom:none;">Water intake · Goal: 10 glasses (detox day!)</div>
+    <div class="water-row"><div class="water-cup"></div><div class="water-cup"></div><div class="water-cup"></div><div class="water-cup"></div><div class="water-cup"></div><div class="water-cup"></div><div class="water-cup"></div><div class="water-cup"></div><div class="water-cup"></div><div class="water-cup"></div><div class="water-label">10 cups today!</div></div>
+    <div style="font-size:7.5pt; font-weight:700; text-transform:uppercase; letter-spacing:2px; color:var(--muted); padding: 4px 10px; background:var(--bg); border:1px solid #E8DACE; border-bottom:none;">How did you feel today?</div>
+    <div class="mood-row"><div class="mood-circle">😴</div><div class="mood-circle">😔</div><div class="mood-circle">😐</div><div class="mood-circle">😊</div><div class="mood-circle">✨</div><div class="mood-label">Circle your mood at the end of the day</div></div>
+    <div class="day-quote">"Water is the most underrated tool in your body reset. Use it like medicine today."</div>
+  </div>
+
+  <!-- DAY 7 -->
+  <div style="margin-bottom:20px;">
+    <div class="section-label">Day 7 · Sunday · Rest, Reset & Celebrate 🎉</div>
+    <table class="habit-table">
+      <thead><tr class="day-header-row"><th class="habit-col">Habit</th><th>Done?</th><th>Notes (optional)</th></tr></thead>
+      <tbody>
+        <tr><td class="habit-name"><span class="habit-icon">💧</span>Warm lemon water on waking</td><td><div class="check-cell"><div class="check-box"></div></div></td><td></td></tr>
+        <tr><td class="habit-name"><span class="habit-icon">🥗</span>Vegetables first at every meal</td><td><div class="check-cell"><div class="check-box"></div></div></td><td></td></tr>
+        <tr><td class="habit-name"><span class="habit-icon">🍽️</span>Ate last meal 3h before bed</td><td><div class="check-cell"><div class="check-box"></div></div></td><td></td></tr>
+        <tr><td class="habit-name"><span class="habit-icon">📵</span>No screens 1 hour before bed</td><td><div class="check-cell"><div class="check-box"></div></div></td><td></td></tr>
+        <tr><td class="habit-name"><span class="habit-icon">🌙</span>7–8 hours of sleep tonight</td><td><div class="check-cell"><div class="check-box"></div></div></td><td></td></tr>
+      </tbody>
+    </table>
+    <div style="font-size:7.5pt; font-weight:700; text-transform:uppercase; letter-spacing:2px; color:var(--muted); padding: 4px 10px; background:var(--bg); border:1px solid #E8DACE; border-bottom:none;">Water intake · Goal: 8 glasses</div>
+    <div class="water-row"><div class="water-cup"></div><div class="water-cup"></div><div class="water-cup"></div><div class="water-cup"></div><div class="water-cup"></div><div class="water-cup"></div><div class="water-cup"></div><div class="water-cup"></div><div class="water-label">Last day — you've got this!</div></div>
+    <div style="font-size:7.5pt; font-weight:700; text-transform:uppercase; letter-spacing:2px; color:var(--muted); padding: 4px 10px; background:var(--bg); border:1px solid #E8DACE; border-bottom:none;">How did you feel today?</div>
+    <div class="mood-row"><div class="mood-circle">😴</div><div class="mood-circle">😔</div><div class="mood-circle">😐</div><div class="mood-circle">😊</div><div class="mood-circle">✨</div><div class="mood-label">Circle your final mood</div></div>
+    <div class="day-quote">"You didn't just reset your body this week. You reset your relationship with yourself."</div>
+  </div>
+
+  <!-- REFLECTION -->
+  <div style="background:var(--dark); padding:16px 18px; border-radius:6px; margin-top:4px;">
+    <div style="font-family:'Playfair Display',serif; font-size:14pt; color:var(--gold); margin-bottom:10px;">My 7-Day Reflection</div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+      <div>
+        <div style="font-size:7.5pt; color:#AAA; text-transform:uppercase; letter-spacing:2px; margin-bottom:6px;">How I feel now vs Day 1</div>
+        <div class="refl-line" contenteditable="true" data-ph="Write here…"></div>
+        <div class="refl-line" contenteditable="true" data-ph="Write here…"></div>
+        <div class="refl-line" contenteditable="true" data-ph="Write here…"></div>
+      </div>
+      <div>
+        <div style="font-size:7.5pt; color:#AAA; text-transform:uppercase; letter-spacing:2px; margin-bottom:6px;">My 3 habits to keep forever</div>
+        <div class="refl-line" contenteditable="true" data-ph="Write here…"></div>
+        <div class="refl-line" contenteditable="true" data-ph="Write here…"></div>
+        <div class="refl-line" contenteditable="true" data-ph="Write here…"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-brand">7-Day Body Reset</div>
+  <div class="page-num">3</div>
+</div>
+
+<script>
+(function(){
+  var KEY = 'flat7_tracker';
+  var state = JSON.parse(localStorage.getItem(KEY) || '{}');
+
+  function save(){ localStorage.setItem(KEY, JSON.stringify(state)); }
+
+  // CHECKBOXES
+  document.querySelectorAll('.check-box').forEach(function(box, i){
+    if(state['cb_'+i]) box.classList.add('checked');
+    box.addEventListener('click', function(){
+      this.classList.toggle('checked');
+      state['cb_'+i] = this.classList.contains('checked');
+      save();
+    });
+  });
+
+  // WATER CUPS
+  document.querySelectorAll('.water-cup').forEach(function(cup, i){
+    if(state['wc_'+i]) { cup.classList.add('filled'); cup.textContent = ''; }
+    cup.addEventListener('click', function(){
+      this.classList.toggle('filled');
+      if(this.classList.contains('filled')){ state['wc_'+i]=true; this.textContent=''; }
+      else { state['wc_'+i]=false; }
+      save();
+    });
+  });
+
+  // MOOD CIRCLES (one selection per row)
+  document.querySelectorAll('.mood-row').forEach(function(row, ri){
+    var circles = row.querySelectorAll('.mood-circle');
+    var saved = state['mood_'+ri];
+    if(saved !== undefined && circles[saved]) circles[saved].classList.add('selected');
+    circles.forEach(function(circle, ci){
+      circle.addEventListener('click', function(){
+        circles.forEach(function(c){ c.classList.remove('selected'); });
+        this.classList.add('selected');
+        state['mood_'+ri] = ci;
+        save();
+      });
+    });
+  });
+
+  // NOTES (last td in each habit row)
+  document.querySelectorAll('.habit-table tbody tr').forEach(function(row, i){
+    var td = row.querySelector('td:last-child');
+    if(!td) return;
+    td.classList.add('note-cell');
+    td.setAttribute('contenteditable','true');
+    if(state['note_'+i]) td.innerHTML = state['note_'+i];
+    td.addEventListener('input', function(){
+      state['note_'+i] = this.innerHTML;
+      save();
+    });
+  });
+
+  // REFLECTION LINES
+  document.querySelectorAll('.refl-line').forEach(function(line, i){
+    if(state['refl_'+i]) line.innerHTML = state['refl_'+i];
+    line.addEventListener('input', function(){
+      state['refl_'+i] = this.innerHTML;
+      save();
+    });
+  });
+})();
+</script>
+</body>
+</html>

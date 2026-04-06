@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>7-Day Body Reset Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F5EFE6;
+    --gold: #C8A882;
+    --dark: #4A3728;
+    --white: #FFFFFF;
+    --light: #FAF6F1;
+    --text: #3A2E25;
+    --muted: #8A7060;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 11pt;
+    line-height: 1.7;
+  }
+
+  /* ---- PAGE BREAKS ---- */
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto 20px;
+    background: var(--white);
+    padding: 18mm 16mm;
+    position: relative;
+    overflow: hidden;
+  }
+
+  @media print {
+    body { background: white; }
+    .page {
+      margin: 0;
+      padding: 15mm 14mm;
+      page-break-after: always;
+      box-shadow: none;
+    }
+  }
+
+  /* ---- COVER ---- */
+  .cover {
+    background: var(--dark);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20mm 16mm;
+  }
+  .cover-logo {
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    font-size: 9pt;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 40px;
+  }
+  .cover-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 38pt;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  .cover-title span { color: var(--gold); }
+  .cover-subtitle {
+    font-family: 'Lato', sans-serif;
+    font-size: 12pt;
+    font-weight: 300;
+    color: #D4C4B0;
+    letter-spacing: 1px;
+    margin-bottom: 48px;
+  }
+  .cover-divider {
+    width: 60px;
+    height: 2px;
+    background: var(--gold);
+    margin: 0 auto 40px;
+  }
+  .cover-promise {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 13pt;
+    color: var(--gold);
+    max-width: 340px;
+    line-height: 1.6;
+  }
+  .cover-footer {
+    position: absolute;
+    bottom: 16mm;
+    font-family: 'Lato', sans-serif;
+    font-size: 8pt;
+    color: #7A6A5A;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* ---- SECTION HEADERS ---- */
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22pt;
+    color: var(--dark);
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 16pt;
+    color: var(--dark);
+    margin-bottom: 10px;
+    margin-top: 28px;
+  }
+  h3 {
+    font-family: 'Lato', sans-serif;
+    font-size: 10pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--gold);
+    margin-bottom: 8px;
+    margin-top: 20px;
+  }
+  p { margin-bottom: 12px; color: var(--text); }
+
+  .gold-line {
+    width: 50px;
+    height: 2px;
+    background: var(--gold);
+    margin-bottom: 20px;
+  }
+
+  .label {
+    font-family: 'Lato', sans-serif;
+    font-size: 8pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--gold);
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  /* ---- INTRO BOX ---- */
+  .intro-box {
+    background: var(--bg);
+    border-left: 3px solid var(--gold);
+    padding: 16px 20px;
+    margin: 20px 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .intro-box p { margin: 0; font-style: italic; font-size: 11pt; color: var(--dark); }
+
+  /* ---- PRINCIPLE CARD ---- */
+  .principle-card {
+    background: var(--light);
+    border: 1px solid #E8DACE;
+    border-radius: 6px;
+    padding: 18px 20px;
+    margin: 16px 0;
+  }
+  .principle-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 28pt;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .principle-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 14pt;
+    color: var(--dark);
+    margin-bottom: 8px;
+  }
+
+  /* ---- DAY CARD ---- */
+  .day-header {
+    background: var(--dark);
+    color: var(--white);
+    padding: 14px 20px;
+    border-radius: 6px 6px 0 0;
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .day-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 26pt;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .day-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 15pt;
+    color: var(--white);
+  }
+  .day-body {
+    background: var(--light);
+    border: 1px solid #E8DACE;
+    border-top: none;
+    border-radius: 0 0 6px 6px;
+    padding: 18px 20px;
+    margin-bottom: 20px;
+  }
+  .day-section { margin-bottom: 14px; }
+  .day-section-title {
+    font-size: 8pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .bullet-list { list-style: none; padding: 0; }
+  .bullet-list li {
+    padding: 4px 0 4px 18px;
+    position: relative;
+    font-size: 10.5pt;
+    color: var(--text);
+  }
+  .bullet-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+  }
+  .avoid-list li::before { content: '✕'; color: #C0775A; }
+  .quote-box {
+    border-left: 3px solid var(--gold);
+    padding: 10px 14px;
+    margin-top: 12px;
+    background: #F0E8DD;
+    border-radius: 0 4px 4px 0;
+  }
+  .quote-box p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 10.5pt;
+    color: var(--dark);
+    margin: 0;
+  }
+
+  /* ---- CLOSING / DISCLAIMER ---- */
+  .disclaimer {
+    background: #F0E8DD;
+    border: 1px solid #D4C0A8;
+    border-radius: 6px;
+    padding: 16px 20px;
+    margin-top: 24px;
+  }
+  .disclaimer p { font-size: 8.5pt; color: var(--muted); margin: 0; line-height: 1.6; }
+  .disclaimer strong { color: var(--dark); }
+
+  /* ---- PAGE NUMBER ---- */
+  .page-num {
+    position: absolute;
+    bottom: 10mm;
+    right: 16mm;
+    font-size: 8pt;
+    color: var(--muted);
+    font-family: 'Lato', sans-serif;
+  }
+  .page-brand {
+    position: absolute;
+    bottom: 10mm;
+    left: 16mm;
+    font-size: 8pt;
+    color: var(--gold);
+    font-family: 'Lato', sans-serif;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* ---- TWO-COL ---- */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+
+  /* ---- HIGHLIGHT ---- */
+  .highlight {
+    background: var(--dark);
+    color: var(--white);
+    padding: 18px 20px;
+    border-radius: 6px;
+    margin: 20px 0;
+  }
+  .highlight h2 { color: var(--gold); margin-top: 0; }
+  .highlight p { color: #D4C4B0; }
+  .highlight .bullet-list li { color: #D4C4B0; }
+  .highlight .bullet-list li::before { color: var(--gold); }
+</style>
+</head>
+<body>
+
+<!-- ========== COVER ========== -->
+<div class="page cover">
+  <div class="cover-logo">Body Reset Method</div>
+  <div class="cover-title">7-Day<br><span>Body Reset</span><br>Guide</div>
+  <div class="cover-subtitle">Feel lighter. Less bloated. More you.</div>
+  <div class="cover-divider"></div>
+  <div class="cover-promise">"You don't need another diet.<br>You need to reset."</div>
+  <div class="cover-footer">7-Day Body Reset · bodyreset.co</div>
+</div>
+
+<!-- ========== PAGE 2 — WELCOME ========== -->
+<div class="page">
+  <span class="label">A message for you</span>
+  <h1>You didn't fail the diet.<br>The diet failed you.</h1>
+  <div class="gold-line"></div>
+
+  <p>If you're reading this, chances are you've tried more than one diet. Maybe you've counted calories, cut carbs, skipped rice, or followed a plan that made you miserable — only to end up back where you started, or worse, feeling guilty about it.</p>
+
+  <p>I want to tell you something important: <strong>that's not your fault.</strong></p>
+
+  <div class="intro-box">
+    <p>Most diets are designed to make you fail. They're built on restriction, willpower, and shame — three things that are completely unsustainable for real women living real lives.</p>
+  </div>
+
+  <p>The 7-Day Body Reset is different. It's not a diet. It doesn't ask you to stop eating the food you love, punish yourself at the gym, or count a single calorie.</p>
+
+  <p>It works by resetting 3 natural systems in your body that control how you feel, how you digest, and how your body stores or releases weight. When these systems are out of balance — which they are for most of us — your body holds onto weight, bloats, feels heavy, and resists every effort you make.</p>
+
+  <p>When you reset them — something incredible happens. You feel lighter. Less bloated. More energetic. Your clothes fit better. You feel proud when you look in the mirror.</p>
+
+  <p>In 7 days. Without starving. Without giving up the food that makes life worth living.</p>
+
+  <h3>What to expect this week</h3>
+  <p>Each day of this guide gives you one simple focus — one principle to apply, one thing to eat more of, and one thing to reduce. That's it. No complicated meal prep. No hour-long workouts. Just one small shift per day that compounds into a real, felt transformation by Day 7.</p>
+
+  <p>You're ready. Let's reset.</p>
+
+  <div class="page-brand">7-Day Body Reset</div>
+  <div class="page-num">2</div>
+</div>
+
+<!-- ========== PAGE 3 — WHY DIETS FAIL ========== -->
+<div class="page">
+  <span class="label">The Science (in plain English)</span>
+  <h1>Why Every Diet<br>Left You Behind</h1>
+  <div class="gold-line"></div>
+
+  <p>There are three reasons diets consistently fail — and none of them have anything to do with your willpower or discipline.</p>
+
+  <h2>1. They fight your biology</h2>
+  <p>When you restrict calories dramatically, your body activates its survival mode. Metabolism slows down. Hunger hormones (ghrelin) spike. Your brain becomes obsessed with food. This isn't weakness — it's biology doing exactly what it's designed to do: protect you from starvation.</p>
+
+  <h2>2. They ignore inflammation</h2>
+  <p>Bloating, puffiness, and that "heavy" feeling aren't just about fat. They're largely caused by internal inflammation — triggered by processed food, stress, poor sleep, and gut imbalance. Most diets don't address this at all, so you can follow a plan perfectly and still feel terrible.</p>
+
+  <h2>3. They're unsustainable by design</h2>
+  <p>Diets require you to maintain a level of restriction that's incompatible with real life — social meals, family dinners, street food, celebrations. The moment you return to normal eating, everything comes back. Because nothing in your body actually changed.</p>
+
+  <div class="highlight">
+    <h2>The Reset Difference</h2>
+    <p>Instead of fighting your body, the Body Reset works <em>with</em> your biology. It focuses on three systems that, when balanced, naturally reduce bloating, support healthy digestion, and allow your body to release excess weight — without restriction, starvation, or willpower battles.</p>
+  </div>
+
+  <div class="page-brand">7-Day Body Reset</div>
+  <div class="page-num">3</div>
+</div>
+
+<!-- ========== PAGE 4 — THE 3 PRINCIPLES ========== -->
+<div class="page">
+  <span class="label">The Method</span>
+  <h1>The 3 Body Reset<br>Principles</h1>
+  <div class="gold-line"></div>
+
+  <p>Over the 7 days, you'll activate three natural reset mechanisms. Each principle builds on the previous one.</p>
+
+  <div class="principle-card">
+    <div class="principle-number">01</div>
+    <div class="principle-title">Calm the Gut</div>
+    <p>Your digestive system is the foundation of everything. An inflamed, overworked gut holds water, creates bloating, and disrupts the hormones that regulate hunger and mood. Days 1 and 2 focus on giving your gut a gentle reset — removing triggers and adding healing foods.</p>
+  </div>
+
+  <div class="principle-card">
+    <div class="principle-number">02</div>
+    <div class="principle-title">Balance the Blood Sugar</div>
+    <p>Blood sugar spikes and crashes drive cravings, mood swings, and fat storage — especially around the belly. Days 3, 4 and 5 focus on stabilising your blood sugar through simple food combinations and eating timing that works with your body, not against it.</p>
+  </div>
+
+  <div class="principle-card">
+    <div class="principle-number">03</div>
+    <div class="principle-title">Activate Natural Detox</div>
+    <p>Your body has powerful natural detoxification systems — the lymph, kidneys, and liver. When supported, they eliminate excess water retention and waste efficiently. Days 6 and 7 focus on hydration, movement, and specific foods that activate these systems.</p>
+  </div>
+
+  <div class="intro-box">
+    <p>You don't need to understand every mechanism. You just need to follow one simple focus each day. The results will speak for themselves.</p>
+  </div>
+
+  <div class="page-brand">7-Day Body Reset</div>
+  <div class="page-num">4</div>
+</div>
+
+<!-- ========== PAGE 5 — DAY 1 ========== -->
+<div class="page">
+  <span class="label">Week at a glance · Principle 1: Calm the Gut</span>
+
+  <div class="day-header">
+    <div class="day-number">01</div>
+    <div class="day-name">Gentle Start — Remove the Triggers</div>
+  </div>
+  <div class="day-body">
+    <div class="day-section">
+      <div class="day-section-title">Today's Focus</div>
+      <p>Give your gut a clean slate. Today is about identifying and removing the top foods that cause inflammation and bloating for most people, even foods you think are "healthy."</p>
+    </div>
+    <div class="day-section">
+      <div class="day-section-title">Eat More Of</div>
+      <ul class="bullet-list">
+        <li>Plain white rice or oats (easy to digest, not inflammatory)</li>
+        <li>Steamed or lightly cooked vegetables (pumpkin, carrot, zucchini)</li>
+        <li>Boiled chicken or egg (simple protein, easy on digestion)</li>
+        <li>Warm water with lemon first thing in the morning</li>
+        <li>Papaya or banana (tropical gut-soothers)</li>
+      </ul>
+    </div>
+    <div class="day-section">
+      <div class="day-section-title">Reduce Today</div>
+      <ul class="bullet-list avoid-list">
+        <li>Fried food and oily snacks (roti canai, goreng pisang, keropok)</li>
+        <li>Sugary drinks including teh tarik and Milo (just for today)</li>
+        <li>Raw salads with cold dressings (harder to digest than you think)</li>
+        <li>Dairy (cheese, ice cream) — a common hidden bloat trigger</li>
+      </ul>
+    </div>
+    <div class="day-section">
+      <div class="day-section-title">One Simple Action</div>
+      <p>Drink 8 glasses of plain warm or room-temperature water today. Not cold. Not flavoured. This alone will help your gut begin to relax.</p>
+    </div>
+    <div class="quote-box">
+      <p>"Every reset begins with a pause. Today you pause, tomorrow you accelerate."</p>
+    </div>
+  </div>
+
+  <div class="page-brand">7-Day Body Reset</div>
+  <div class="page-num">5</div>
+</div>
+
+<!-- ========== PAGE 6 — DAY 2 ========== -->
+<div class="page">
+  <span class="label">Principle 1: Calm the Gut (continued)</span>
+
+  <div class="day-header">
+    <div class="day-number">02</div>
+    <div class="day-name">Feed the Good Bacteria</div>
+  </div>
+  <div class="day-body">
+    <div class="day-section">
+      <div class="day-section-title">Today's Focus</div>
+      <p>Your gut contains trillions of bacteria — and the balance between good and bad bacteria directly affects your weight, mood, bloating, and digestion. Today you feed the good ones.</p>
+    </div>
+    <div class="day-section">
+      <div class="day-section-title">Eat More Of</div>
+      <ul class="bullet-list">
+        <li>Plain yogurt (no added sugar) — one serving with breakfast</li>
+        <li>Tempeh — a Malaysian superfood full of natural probiotics</li>
+        <li>Fermented vegetables (acar, kimchi if available)</li>
+        <li>Ginger tea (fresh ginger + hot water + a slice of lemon)</li>
+        <li>Bananas and oats — prebiotics that feed good bacteria</li>
+      </ul>
+    </div>
+    <div class="day-section">
+      <div class="day-section-title">Reduce Today</div>
+      <ul class="bullet-list avoid-list">
+        <li>Antibiotics and unnecessary medication (check with your doctor)</li>
+        <li>Excess sugar — it feeds bad bacteria directly</li>
+        <li>Processed snacks, biscuits, and instant noodles</li>
+      </ul>
+    </div>
+    <div class="day-section">
+      <div class="day-section-title">One Simple Action</div>
+      <p>Add one serving of tempeh or plain yogurt to at least one meal today. If you can't find tempeh, one glass of plain yogurt with honey is perfect.</p>
+    </div>
+    <div class="quote-box">
+      <p>"A healthy gut is your body's first defence — and your greatest ally in feeling light."</p>
+    </div>
+  </div>
+
+  <div class="page-brand">7-Day Body Reset</div>
+  <div class="page-num">6</div>
+</div>
+
+<!-- ========== PAGE 7 — DAY 3 ========== -->
+<div class="page">
+  <span class="label">Principle 2: Balance the Blood Sugar</span>
+
+  <div class="day-header">
+    <div class="day-number">03</div>
+    <div class="day-name">Stop the Spike — Stabilise Your Energy</div>
+  </div>
+  <div class="day-body">
+    <div class="day-section">
+      <div class="day-section-title">Today's Focus</div>
+      <p>Blood sugar spikes — caused by eating carbohydrates without protein or fat — trigger insulin, which signals your body to store fat. Today you learn the simplest way to eat the food you love without the spike.</p>
+    </div>
+    <div class="day-section">
+      <div class="day-section-title">The Golden Rule</div>
+      <p><strong>Never eat carbs alone.</strong> Always pair rice, noodles, or bread with a protein or healthy fat. This one habit can transform how your body responds to every meal.</p>
+      <ul class="bullet-list">
+        <li>Rice + ayam masak merah (protein + sauce) ✓</li>
+        <li>Noodles + egg + vegetables ✓</li>
+        <li>Toast + peanut butter + banana ✓</li>
+        <li>Oats + plain yogurt + seeds ✓</li>
+      </ul>
+    </div>
+    <div class="day-section">
+      <div class="day-section-title">Eat More Of</div>
+      <ul class="bullet-list">
+        <li>Eggs — the perfect blood sugar stabiliser</li>
+        <li>Tofu and tempeh — plant-based protein powerhouses</li>
+        <li>Sweet potato instead of white bread for snacks</li>
+        <li>Cinnamon — add to coffee or oats to lower blood sugar naturally</li>
+      </ul>
+    </div>
+    <div class="day-section">
+      <div class="day-section-title">Reduce Today</div>
+      <ul class="bullet-list avoid-list">
+        <li>Plain white bread on its own</li>
+        <li>Fruit juices (even fresh ones — the fibre is gone, the sugar remains)</li>
+        <li>Eating carbs as snacks without any protein</li>
+      </ul>
+    </div>
+    <div class="quote-box">
+      <p>"It's not about eating less. It's about eating smarter."</p>
+    </div>
+  </div>
+
+  <div class="page-brand">7-Day Body Reset</div>
+  <div class="page-num">7</div>
+</div>
+
+<!-- ========== PAGE 8 — DAY 4 ========== -->
+<div class="page">
+  <span class="label">Principle 2: Balance the Blood Sugar (continued)</span>
+
+  <div class="day-header">
+    <div class="day-number">04</div>
+    <div class="day-name">Eat in the Right Order</div>
+  </div>
+  <div class="day-body">
+    <div class="day-section">
+      <div class="day-section-title">Today's Focus</div>
+      <p>Research shows that the <em>order</em> in which you eat your food at a meal affects your blood sugar response by up to 73%. Today you apply the simplest eating-order strategy that requires zero changes to what you eat.</p>
+    </div>
+    <div class="day-section">
+      <div class="day-section-title">The Sequence (for every meal)</div>
+      <ul class="bullet-list">
+        <li><strong>First:</strong> Vegetables and fibre (sayur, ulam, salad)</li>
+        <li><strong>Second:</strong> Protein and fat (chicken, fish, eggs, tofu)</li>
+        <li><strong>Third:</strong> Carbohydrates (rice, noodles, bread)</li>
+      </ul>
+      <p style="margin-top:10px;">That's it. Same food. Same amount. Different order. Different result.</p>
+    </div>
+    <div class="day-section">
+      <div class="day-section-title">Why This Works</div>
+      <p>When vegetables hit your stomach first, they form a physical barrier that slows the absorption of carbohydrates — preventing the blood sugar spike before it happens.</p>
+    </div>
+    <div class="day-section">
+      <div class="day-section-title">One Simple Action</div>
+      <p>At lunch and dinner today, eat your vegetables first. Wait 2–3 minutes. Then eat your protein. Then your rice or noodles. Notice how you feel differently 30 minutes after the meal.</p>
+    </div>
+    <div class="day-section">
+      <div class="day-section-title">Bonus Tip</div>
+      <p>A 10-minute gentle walk after meals (even around your house or building) reduces blood sugar by up to 30%. Not a workout — just movement.</p>
+    </div>
+    <div class="quote-box">
+      <p>"Small shifts in how you eat create big changes in how you feel."</p>
+    </div>
+  </div>
+
+  <div class="page-brand">7-Day Body Reset</div>
+  <div class="page-num">8</div>
+</div>
+
+<!-- ========== PAGE 9 — DAY 5 ========== -->
+<div class="page">
+  <span class="label">Principle 2: Balance the Blood Sugar (final)</span>
+
+  <div class="day-header">
+    <div class="day-number">05</div>
+    <div class="day-name">The Craving Reset</div>
+  </div>
+  <div class="day-body">
+    <div class="day-section">
+      <div class="day-section-title">Today's Focus</div>
+      <p>Cravings aren't a sign of weakness — they're a signal from your body. Today you learn what your cravings are actually telling you and how to answer them without derailing your reset.</p>
+    </div>
+    <div class="day-section">
+      <div class="day-section-title">Craving Decoder</div>
+      <ul class="bullet-list">
+        <li><strong>Craving sweet?</strong> Your blood sugar dropped. Eat a banana with peanut butter or dates with almonds.</li>
+        <li><strong>Craving salty/crunchy?</strong> You may be stressed or dehydrated. Drink a glass of water + eat a small handful of nuts.</li>
+        <li><strong>Craving fried food?</strong> Your body wants fat. Eat half an avocado, a boiled egg, or a spoon of peanut butter.</li>
+        <li><strong>Craving chocolate?</strong> Magnesium deficiency. Try dark chocolate (70%+) with a cup of chamomile tea.</li>
+      </ul>
+    </div>
+    <div class="day-section">
+      <div class="day-section-title">Today's Reset Food</div>
+      <p>Add <strong>magnesium-rich foods</strong> to your meals today: pumpkin seeds, dark leafy greens (bayam), dark chocolate, bananas, and almonds. Magnesium is one of the most overlooked nutrients for weight balance and sleep quality.</p>
+    </div>
+    <div class="day-section">
+      <div class="day-section-title">One Simple Action</div>
+      <p>When you feel a craving today, pause for 3 minutes before acting on it. Ask: "Am I actually hungry, or am I thirsty, stressed, or tired?" Then answer the real need.</p>
+    </div>
+    <div class="quote-box">
+      <p>"Your body is not your enemy. It's trying to communicate. Today you learn its language."</p>
+    </div>
+  </div>
+
+  <div class="page-brand">7-Day Body Reset</div>
+  <div class="page-num">9</div>
+</div>
+
+<!-- ========== PAGE 10 — DAY 6 ========== -->
+<div class="page">
+  <span class="label">Principle 3: Activate Natural Detox</span>
+
+  <div class="day-header">
+    <div class="day-number">06</div>
+    <div class="day-name">Water — Your Body's Greatest Ally</div>
+  </div>
+  <div class="day-body">
+    <div class="day-section">
+      <div class="day-section-title">Today's Focus</div>
+      <p>Contrary to what most people think, drinking more water actually <em>reduces</em> water retention. When your body is chronically dehydrated, it holds onto every drop it can as a survival mechanism. Today you flush the system.</p>
+    </div>
+    <div class="day-section">
+      <div class="day-section-title">Your Hydration Plan for Today</div>
+      <ul class="bullet-list">
+        <li>Wake up: 1 large glass of warm water with lemon (500ml)</li>
+        <li>Before each meal: 1 glass of water — 15–20 minutes before eating</li>
+        <li>Mid-morning and mid-afternoon: 1 glass each</li>
+        <li>Total goal: 2.5–3 litres throughout the day</li>
+      </ul>
+    </div>
+    <div class="day-section">
+      <div class="day-section-title">Anti-Bloat Detox Waters (pick one)</div>
+      <ul class="bullet-list">
+        <li>Cucumber + mint + lemon water (refresh and flush)</li>
+        <li>Ginger + lemon + warm water (digestion and anti-inflammation)</li>
+        <li>Plain coconut water (natural electrolytes, no added sugar)</li>
+      </ul>
+    </div>
+    <div class="day-section">
+      <div class="day-section-title">Movement for Detox</div>
+      <p>Do 20 minutes of gentle movement today — a walk, light stretching, or yoga. Your lymphatic system (which removes waste and excess fluid) has no pump — it relies entirely on movement to flow. Even gentle movement activates it significantly.</p>
+    </div>
+    <div class="quote-box">
+      <p>"Water is the most underrated tool in your body reset. Use it like medicine today."</p>
+    </div>
+  </div>
+
+  <div class="page-brand">7-Day Body Reset</div>
+  <div class="page-num">10</div>
+</div>
+
+<!-- ========== PAGE 11 — DAY 7 ========== -->
+<div class="page">
+  <span class="label">Principle 3: Activate Natural Detox (final day)</span>
+
+  <div class="day-header">
+    <div class="day-number">07</div>
+    <div class="day-name">Rest, Reset & Celebrate</div>
+  </div>
+  <div class="day-body">
+    <div class="day-section">
+      <div class="day-section-title">Today's Focus</div>
+      <p>Sleep and rest are the most powerful reset tools in existence — and the most underused. Tonight your body will do more metabolic work during 7–8 hours of sleep than in any workout you could do. Today you protect and optimise your sleep.</p>
+    </div>
+    <div class="day-section">
+      <div class="day-section-title">For Your Final Day</div>
+      <ul class="bullet-list">
+        <li>Eat your last meal at least 2–3 hours before bed</li>
+        <li>Avoid screens 1 hour before sleeping (blue light disrupts cortisol)</li>
+        <li>Drink chamomile or peppermint tea in the evening</li>
+        <li>Sleep in a cool, dark room if possible</li>
+        <li>Aim for 7–8 hours minimum — this is non-negotiable for your reset</li>
+      </ul>
+    </div>
+    <div class="day-section">
+      <div class="day-section-title">Today's Reset Meal Focus</div>
+      <ul class="bullet-list">
+        <li>Breakfast: Oats + banana + a spoon of peanut butter</li>
+        <li>Lunch: Your choice — following the eating order from Day 4</li>
+        <li>Dinner: Light — soup, steamed fish, or grilled chicken with vegetables</li>
+        <li>Evening: Chamomile tea + a small piece of dark chocolate (optional)</li>
+      </ul>
+    </div>
+    <div class="day-section">
+      <div class="day-section-title">Tonight's Reflection</div>
+      <p>Before you sleep, spend 3 minutes noticing how you feel compared to Day 1. Your clothes. Your energy. Your face. Your digestion. Acknowledge the shift — even if subtle. You did something most people never do: you committed to yourself for 7 days.</p>
+    </div>
+    <div class="quote-box">
+      <p>"You didn't just reset your body this week. You reset your relationship with yourself."</p>
+    </div>
+  </div>
+
+  <div class="page-brand">7-Day Body Reset</div>
+  <div class="page-num">11</div>
+</div>
+
+<!-- ========== PAGE 12 — AFTER THE RESET ========== -->
+<div class="page">
+  <span class="label">What's Next</span>
+  <h1>Life After<br>Your Reset</h1>
+  <div class="gold-line"></div>
+
+  <p>Congratulations — you've completed the 7-Day Body Reset. Whether you feel dramatically different or subtly shifted, something real happened this week. Your gut is calmer. Your blood sugar is more stable. Your body knows how to let go.</p>
+
+  <h2>The 3 habits to keep forever</h2>
+
+  <div class="principle-card">
+    <div class="principle-title">01 — Pair your carbs</div>
+    <p>Never eat carbohydrates alone. Always add protein or fat. This single habit, maintained consistently, changes how your body responds to food permanently.</p>
+  </div>
+
+  <div class="principle-card">
+    <div class="principle-title">02 — Vegetables first</div>
+    <p>At every meal where it's possible, eat your vegetables first. This doesn't require changing what you eat — just the order. You can do this at any restaurant, any family dinner, any occasion.</p>
+  </div>
+
+  <div class="principle-card">
+    <div class="principle-title">03 — Stay hydrated</div>
+    <p>Two to three litres of water per day, starting with a warm glass every morning. This alone will keep bloating at bay and your digestion running smoothly.</p>
+  </div>
+
+  <h2>When to repeat the Reset</h2>
+  <p>You can repeat the 7-Day Body Reset any time you feel like your body needs a clean slate — after a holiday, after a stressful period, or any time you want to feel lighter and more energised. Many women do it once a month as a maintenance ritual.</p>
+
+  <div class="intro-box">
+    <p>This is just the beginning. You've proven to yourself that change is possible — and easier than any diet ever made it feel. Keep going.</p>
+  </div>
+
+  <div class="page-brand">7-Day Body Reset</div>
+  <div class="page-num">12</div>
+</div>
+
+<!-- ========== PAGE 13 — DISCLAIMER ========== -->
+<div class="page">
+  <span class="label">Important Information</span>
+  <h1>Health &amp; Safety<br>Information</h1>
+  <div class="gold-line"></div>
+
+  <div class="disclaimer">
+    <p><strong>Medical Disclaimer:</strong> The information contained in this guide is for educational and informational purposes only and is not intended as medical advice, diagnosis, or treatment. Always consult with a qualified healthcare professional before starting any new dietary programme, particularly if you have existing medical conditions, are pregnant or breastfeeding, take medication, or have a history of eating disorders.</p>
+    <br>
+    <p><strong>Results Disclaimer:</strong> Individual results vary. The 7-Day Body Reset is designed to support general well-being, digestion, and how you feel in your body. It does not guarantee specific weight loss outcomes. Results depend on individual factors including lifestyle, health status, and consistency of application.</p>
+    <br>
+    <p><strong>Allergen Notice:</strong> This guide contains references to common foods including eggs, dairy (yogurt), nuts (peanut butter, almonds), and soy (tofu, tempeh). Please check all ingredients against your personal allergies and intolerances before consuming.</p>
+    <br>
+    <p><strong>Copyright:</strong> This guide is for personal use only. It may not be reproduced, resold, or distributed without written permission. All content is protected under copyright law.</p>
+    <br>
+    <p>© 2026 Body Reset Method. All rights reserved.</p>
+  </div>
+
+  <div style="margin-top: 40px; text-align: center;">
+    <div style="font-family: 'Playfair Display', serif; font-size: 16pt; color: var(--gold); margin-bottom: 8px;">Thank you for choosing to reset.</div>
+    <div style="font-family: 'Lato', sans-serif; font-size: 9pt; color: var(--muted); letter-spacing: 2px; text-transform: uppercase;">You deserve to feel good in your body.</div>
+  </div>
+
+  <div class="page-brand">7-Day Body Reset</div>
+  <div class="page-num">13</div>
+</div>
+
+</body>
+</html>
